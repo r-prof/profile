@@ -1,5 +1,12 @@
 <!-- NEWS.md is maintained by https://fledge.cynkra.com, contributors should not edit this file -->
 
+# profile 1.0.4.9026
+
+## Chore
+
+- Auto-update from GitHub Actions (#103).
+
+
 # profile 1.0.4.9025
 
 ## Chore
