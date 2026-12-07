@@ -1,7 +1,7 @@
 # Uploads the checked tarball to win-builder and macbuilder with the reusable workflow of krlmlr/r-release-actions,
 # whose README describes what it does, and reports both on the release's checklist pull request.
 # It builds nothing: it takes the tarball from a green run of R-CMD-check.yaml on the same commit.
-# Every upload is started by hand, because each one sends an email:
+# Every upload is started by hand, because the builders are shared services and win-builder answers by email:
 # `gh workflow run builders.yaml --repo r-prof/profile --ref <branch> [-f queues="R-devel R-release"]`.
 # Only on r-prof/profile: in a fork, the job is skipped.
 on:

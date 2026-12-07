@@ -1,6 +1,6 @@
 # Finishes a release once CRAN has accepted it, with the reusable workflow of krlmlr/r-release-actions,
 # whose README describes what it does.
-# A run without a draft release of a submitted version does nothing.
+# A run that finds no release of a submitted version to finish does nothing.
 # Nightly, and by hand with `gh workflow run release-status.yaml --repo r-prof/profile [-f dry-run=true]`.
 # Only on r-prof/profile: in a fork, the job is skipped.
 on:
