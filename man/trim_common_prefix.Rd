@@ -28,7 +28,7 @@ The common prefix is the longest run of identical frames at the outer (caller) e
 A stack trace never becomes empty:
 the innermost frame of each sample is kept even if it is part of the common prefix.
 In particular, profile data with a single sample is reduced to its innermost frame.
-Profile data without samples or without a common prefix is returned unchanged.
+Profile data without samples, with a sample without frames, or without a common prefix is returned unchanged.
 
 The \code{locations} and \code{functions} tables are not changed,
 so that the identifiers remain stable.

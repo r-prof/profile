@@ -13,7 +13,7 @@
 #' A stack trace never becomes empty:
 #' the innermost frame of each sample is kept even if it is part of the common prefix.
 #' In particular, profile data with a single sample is reduced to its innermost frame.
-#' Profile data without samples or without a common prefix is returned unchanged.
+#' Profile data without samples, with a sample without frames, or without a common prefix is returned unchanged.
 #'
 #' The `locations` and `functions` tables are not changed,
 #' so that the identifiers remain stable.
@@ -78,12 +78,15 @@ get_n_drop_common_prefix <- function(locations, keep) {
     return(0L)
   }
 
-  first <- stacks[[1]][seq_len(min_len)]
-  same <- map_lgl(seq_len(min_len), function(i) {
-    all(map_int(stacks, "[[", i) == first[[i]])
-  })
-  n_common <- sum(cumprod(same))
+  first <- stacks[[1]]
+  n_common <- 0L
+  for (i in seq_len(min_len)) {
+    if (!all(map_int(stacks, "[[", i) == first[[i]])) {
+      break
+    }
+    n_common <- i
+  }
 
-  # Never produce an empty stack
-  as.integer(min(n_common - keep, min_len - 1L))
+  # Never produce an empty stack, cap `keep` to avoid integer overflow
+  as.integer(min(n_common - min(keep, n_common), min_len - 1L))
 }

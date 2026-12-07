@@ -38,6 +38,17 @@ test_that("read files written with append = TRUE and other profiling modes", {
   expect_setequal(ds$functions$system_name, c("f", "<GC>"))
 })
 
+test_that("no `#File` lines for an appended profile without line profiling", {
+  path <- write_rprof_lines(c(
+    "sample.interval=20000",
+    '"f" ',
+    "sample.interval=20000",
+    '"g" '
+  ))
+
+  expect_identical(read_rprof_ll(path)$files, character())
+})
+
 test_that("read files written with append = TRUE and line profiling", {
   # The file numbering restarts in each run
   path <- write_rprof_lines(c(
@@ -80,4 +91,82 @@ test_that("different sample intervals in files written with append = TRUE", {
   ))
 
   expect_error(read_rprof(path), "different sample intervals: 20000, 10000")
+})
+
+test_that("read files without `#File` lines", {
+  path <- write_rprof_lines(c(
+    "line profiling: sample.interval=20000",
+    '1#3 "f" "g" ',
+    '"g" '
+  ))
+
+  expect_identical(read_rprof_ll(path)$files, character())
+  expect_silent(ds <- read_rprof(path))
+  expect_identical(ds$functions$filename, c("", ""))
+})
+
+test_that("read empty files", {
+  path <- write_rprof_lines(character())
+
+  expect_identical(
+    read_rprof_ll(path),
+    list(header = NA_character_, files = character(), traces = character())
+  )
+  expect_silent(ds <- read_rprof(path))
+  expect_equal(nrow(ds$samples), 0)
+})
+
+test_that("a first line that is not a header is not compared with the header", {
+  lines <- c(
+    '"f" ',
+    "sample.interval=20000",
+    '"g" '
+  )
+  path <- write_rprof_lines(lines)
+
+  expect_identical(
+    read_rprof_ll(path),
+    list(header = lines[[1]], files = character(), traces = lines[-1])
+  )
+  expect_warning(ds <- read_rprof(path), "Incomplete sampling information")
+  expect_equal(nrow(ds$samples), 1)
+})
+
+test_that("file ids without a `#File` line are kept in appended runs", {
+  path <- write_rprof_lines(c(
+    "line profiling: sample.interval=20000",
+    "#File 1: a.R",
+    '1#3 "f" ',
+    "line profiling: sample.interval=20000",
+    "#File 1: b.R",
+    '1#5 "g" 7#2 "h" '
+  ))
+
+  expect_identical(
+    read_rprof_ll(path)$traces,
+    c('1#3 "f" ', '2#5 "g" 7#2 "h" ')
+  )
+  expect_silent(ds <- read_rprof(path))
+  expect_equal(
+    ds$functions[order(ds$functions$system_name), c("system_name", "filename")],
+    tibble::tibble(
+      system_name = c("f", "g", "h"),
+      filename = c("a.R", "b.R", "")
+    )
+  )
+})
+
+test_that("`#File` lines of single-run files are kept as is", {
+  lines <- c(
+    "line profiling: sample.interval=20000",
+    "#File 2: a.R",
+    "#File 5: a.R",
+    '2#3 "f" 5#4 "g" '
+  )
+  path <- write_rprof_lines(lines)
+
+  expect_identical(
+    read_rprof_ll(path),
+    list(header = lines[[1]], files = lines[2:3], traces = lines[[4]])
+  )
 })

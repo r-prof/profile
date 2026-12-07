@@ -32,6 +32,7 @@ test_that("keeps the innermost frames of the common prefix", {
   )
   expect_identical(trim_common_prefix(ds, keep = 3), ds)
   expect_identical(trim_common_prefix(ds, keep = 10), ds)
+  expect_identical(trim_common_prefix(ds, keep = 1e10), ds)
 })
 
 test_that("never produces an empty stack", {
@@ -80,7 +81,7 @@ test_that("trimmed stacks are written by write_rprof()", {
     map(get_stacks(ds), function(stack) stack[-seq_len(n_drop)])
   )
 
-  path <- tempfile("profiler", fileext = ".out")
+  path <- withr::local_tempfile(fileext = ".out")
   write_rprof(out, path)
   expect_identical(get_stacks(read_rprof(path)), get_stacks(out))
 })
@@ -89,7 +90,7 @@ test_that("trimmed stacks are written by write_pprof()", {
   skip_if_not_installed("RProtoBuf")
 
   # The bundled pprof sample has no common prefix
-  path <- tempfile("profiler", fileext = ".pb.gz")
+  path <- withr::local_tempfile(fileext = ".pb.gz")
   write_pprof(read_inst_rprof("rprof/1.out"), path)
   ds <- read_pprof(path)
   expect_true(".msg" %in% names(ds))
@@ -98,9 +99,32 @@ test_that("trimmed stacks are written by write_pprof()", {
   expect_false(".msg" %in% names(out))
   expect_true(all(map_int(out$samples$locations, nrow) < map_int(ds$samples$locations, nrow)))
 
-  path <- tempfile("profiler", fileext = ".pb.gz")
+  path <- withr::local_tempfile(fileext = ".pb.gz")
   write_pprof(out, path)
   expect_identical(strip_dots(read_pprof(path)), strip_dots(out))
+})
+
+test_that("keeps frames of the common prefix in data read from pprof", {
+  skip_if_not_installed("RProtoBuf")
+
+  path <- withr::local_tempfile(fileext = ".pb.gz")
+  write_pprof(read_inst_rprof("rprof/1.out"), path)
+  ds <- read_pprof(path)
+
+  out <- trim_common_prefix(ds)
+  out_keep <- trim_common_prefix(ds, keep = 2)
+  expect_error(validate_profile(out_keep), NA)
+  expect_false(".msg" %in% names(out_keep))
+  expect_identical(
+    map_int(out_keep$samples$locations, nrow),
+    map_int(out$samples$locations, nrow) + 2L
+  )
+  expect_identical(
+    map(out_keep$samples$locations, function(loc) {
+      loc[seq_len(nrow(loc) - 2L), ]
+    }),
+    out$samples$locations
+  )
 })
 
 test_that("validates input", {
