@@ -43,5 +43,6 @@ Collate:
     'proto.R'
     'rprof-from-ds.R'
     'rprof-to-ds.R'
+    'trim.R'
     'utils.R'
     'write-collapsed.R'
