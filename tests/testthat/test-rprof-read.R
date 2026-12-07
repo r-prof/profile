@@ -38,6 +38,17 @@ test_that("read files written with append = TRUE and other profiling modes", {
   expect_setequal(ds$functions$system_name, c("f", "<GC>"))
 })
 
+test_that("no `#File` lines for an appended profile without line profiling", {
+  path <- write_rprof_lines(c(
+    "sample.interval=20000",
+    '"f" ',
+    "sample.interval=20000",
+    '"g" '
+  ))
+
+  expect_identical(read_rprof_ll(path)$files, character())
+})
+
 test_that("read files written with append = TRUE and line profiling", {
   # The file numbering restarts in each run
   path <- write_rprof_lines(c(

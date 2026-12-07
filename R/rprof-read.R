@@ -62,7 +62,7 @@ read_rprof_ll <- function(path) {
         )
       }
     }
-    file_lines <- paste0("#File ", seq_along(file_names), ": ", file_names)
+    file_lines <- sprintf("#File %d: %s", seq_along(file_names), file_names)
   }
 
   traces <- setdiff(seq_along(lines), c(header, files))
