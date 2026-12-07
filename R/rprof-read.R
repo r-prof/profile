@@ -30,12 +30,46 @@ read_rprof <- function(path, ..., version = "1.0") {
 read_rprof_ll <- function(path) {
   lines <- readLines(path)
 
-  header <- 1L
+  # Rprof(append = TRUE) repeats the header and restarts the file numbering
+  header <- union(1L, grep("^([A-Za-z ]+: )*sample[.]interval=[0-9]+$", lines))
+  check_rprof_headers(lines[header])
+
   files <- grep("^#File ", lines)
+  file_names <- unique(gsub("^#File [0-9]+: ", "", lines[files]))
+
+  run <- cumsum(seq_along(lines) %in% header)
+  for (run_files in split(files, run[files])) {
+    run_file_names <- gsub("^#File [0-9]+: ", "", lines[run_files])
+    file_ids <- match(run_file_names, file_names)
+    if (!identical(file_ids, seq_along(file_ids))) {
+      run_traces <- setdiff(which(run == run[[run_files[[1]]]]), c(header, files))
+      lines[run_traces] <- renumber_rprof_files(lines[run_traces], file_ids)
+    }
+  }
+
   traces <- setdiff(seq_along(lines), c(header, files))
   list(
-    header = lines[header],
-    files = lines[files],
+    header = lines[[1]],
+    files = paste0("#File ", seq_along(file_names), ": ", file_names),
     traces = lines[traces]
   )
+}
+
+check_rprof_headers <- function(header) {
+  interval <- gsub("^.*sample[.]interval=", "", header)
+  if (length(unique(interval)) > 1) {
+    abort(paste0(
+      "Can't read a profile with different sample intervals: ",
+      paste(unique(interval), collapse = ", "),
+      ". Was it written with `Rprof(append = TRUE)` and a different `interval`?"
+    ))
+  }
+}
+
+renumber_rprof_files <- function(traces, file_ids) {
+  match <- gregexpr('(?:^| )\\K[0-9]+(?=#[0-9]+ ")', traces, perl = TRUE)
+  regmatches(traces, match) <- map(regmatches(traces, match), function(x) {
+    as.character(file_ids[as.integer(x)])
+  })
+  traces
 }

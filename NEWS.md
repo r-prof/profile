@@ -327,7 +327,7 @@
 - CRAN release v1.0.4 (#46).
 
 
-# profile 1.0.4
+# profile 1.0.4 (2025-09-29)
 
 ## Chore
 
@@ -338,7 +338,7 @@
 - Use testthat edition 3.
 
 
-# profile 1.0.3
+# profile 1.0.3 (2022-08-22)
 
 ## Chore
 
@@ -349,16 +349,16 @@
 - Require tibble 3.0.0 (#11).
 
 
-# profile 1.0.2
+# profile 1.0.2 (2020-05-11)
 
 - New `dm_from_profile()` (#10).
 
 
-# profile 1.0.1
+# profile 1.0.1 (2020-05-01)
 
 - `?read_pprof` uses example conditional on availability of RProtoBuf.
 
-# profile 1.0
+# profile 1.0 (2018-01-05)
 
 Initial release. Exported functions:
 
