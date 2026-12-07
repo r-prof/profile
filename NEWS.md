@@ -1,5 +1,87 @@
 <!-- NEWS.md is maintained by https://fledge.cynkra.com, contributors should not edit this file -->
 
+# profile 1.0.4.9026
+
+## Chore
+
+- Auto-update from GitHub Actions (#103).
+
+
+# profile 1.0.4.9025
+
+## Chore
+
+- Tidy DESCRIPTION with usethis::use_tidy_description() (#101).
+
+## Continuous integration
+
+- Sync the workflows with cynkra/cynkratemplate (#100).
+
+
+# profile 1.0.4.9024
+
+## Continuous integration
+
+- Sync the workflows with cynkra/cynkratemplate (#98).
+
+
+# profile 1.0.4.9023
+
+## Chore
+
+- Auto-update from GitHub Actions (#96).
+
+
+# profile 1.0.4.9022
+
+## Bug fixes
+
+### ci
+
+- Restore the custom `before-install` action (#93).
+
+## Chore
+
+- Auto-update from GitHub Actions (#95).
+
+## Continuous integration
+
+- Run coverage checks after pkgdown push.
+
+## Uncategorized
+
+- Feat(ci): Render `README.md` and `index.md` in CI (cynkra/cynkratemplate#118).
+
+
+# profile 1.0.4.9021
+
+## Documentation
+
+- Break lines at meaning boundaries (#86).
+
+- Drop the branch from the coverage badge (#85).
+
+- Harmonize README and pkgdown front page rendering (#84).
+
+- Use `pak::pak()` for the development install (#82).
+
+## Uncategorized
+
+- Refactor(ci): Serve the revdep scripts with the actions instead of copying them (cynkra/cynkratemplate#149).
+
+- Feat(ci): Run R-hub checks on every `cran-*` push, through `rhub-setup` and `rhub-check` actions (cynkra/cynkratemplate#145).
+
+- Feat(ci): Report coverage on pull requests from this repository (cynkra/cynkratemplate#146).
+
+- Ci: Bound every job with `timeout-minutes` (cynkra/cynkratemplate#144).
+
+- Fix(revdep2): Let a slice with no packages check nothing instead of failing (cynkra/cynkratemplate#150).
+
+- Feat: Build a binary package in every check job and share it as an artifact (cynkra/cynkratemplate#141).
+
+- Fix(ci): Collect the fleet's workflow fixes after the move to central actions (cynkra/cynkratemplate#139).
+
+
 # profile 1.0.4.9020
 
 ## Chore
@@ -245,7 +327,7 @@
 - CRAN release v1.0.4 (#46).
 
 
-# profile 1.0.4
+# profile 1.0.4 (2025-09-29)
 
 ## Chore
 
@@ -256,7 +338,7 @@
 - Use testthat edition 3.
 
 
-# profile 1.0.3
+# profile 1.0.3 (2022-08-22)
 
 ## Chore
 
@@ -267,16 +349,16 @@
 - Require tibble 3.0.0 (#11).
 
 
-# profile 1.0.2
+# profile 1.0.2 (2020-05-11)
 
 - New `dm_from_profile()` (#10).
 
 
-# profile 1.0.1
+# profile 1.0.1 (2020-05-01)
 
 - `?read_pprof` uses example conditional on availability of RProtoBuf.
 
-# profile 1.0
+# profile 1.0 (2018-01-05)
 
 Initial release. Exported functions:
 
