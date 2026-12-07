@@ -44,3 +44,4 @@ Collate:
     'rprof-from-ds.R'
     'rprof-to-ds.R'
     'utils.R'
+    'write-collapsed.R'
