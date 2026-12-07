@@ -1,0 +1,33 @@
+# Submits the package to CRAN with the reusable workflow of krlmlr/r-release-actions,
+# whose README describes what each job does and what it expects from the package.
+# It runs no check and builds nothing: it takes the tarball from a green run of R-CMD-check.yaml on the same commit.
+# Dispatched by hand: `gh workflow run cran-submission.yaml --repo r-prof/profile --ref <branch> [-f dry-run=true]`.
+# Only on r-prof/profile: in a fork, the job is skipped.
+on:
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: "Dry run: check and report everything, but write no release and send nothing to CRAN"
+        type: boolean
+        default: false
+      resubmit:
+        description: "Submit a version that an earlier attempt submitted already: after a rejection, or when CRAN never received it"
+        type: boolean
+        default: false
+
+name: CRAN submission
+
+permissions: {}
+
+jobs:
+  submit:
+    if: github.repository == 'r-prof/profile'
+    uses: krlmlr/r-release-actions/.github/workflows/cran-submission.yaml@main
+    permissions:
+      actions: read
+      contents: write
+      pull-requests: write
+    with:
+      sha: ${{ github.sha }}
+      dry-run: ${{ inputs.dry-run }}
+      resubmit: ${{ inputs.resubmit }}
