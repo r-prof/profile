@@ -170,3 +170,7 @@ test_that("`#File` lines of single-run files are kept as is", {
     list(header = lines[[1]], files = lines[2:3], traces = lines[[4]])
   )
 })
+
+test_that("reading a profile does not warn", {
+  expect_no_warning(read_rprof(system.file("samples/rprof/1.out", package = "profile")))
+})
