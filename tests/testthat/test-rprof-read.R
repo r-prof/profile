@@ -8,3 +8,7 @@ test_that("read incomplete files", {
   # Expecting only two different lengths
   expect_equal(unname(diff(rle(sample_lengths)$values)), -1)
 })
+
+test_that("reading a profile does not warn", {
+  expect_no_warning(read_rprof(system.file("samples/rprof/1.out", package = "profile")))
+})
