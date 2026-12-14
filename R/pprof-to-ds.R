@@ -4,12 +4,12 @@ msg_to_ds <- function(msg) {
   locations <- get_locations_from_msg(msg)
   functions <- get_functions_from_msg(msg)
 
-  ret <- tibble::lst(
+  ret <- list(
     meta = get_default_meta(),
-    sample_types,
-    samples,
-    locations,
-    functions,
+    sample_types = sample_types,
+    samples = samples,
+    locations = locations,
+    functions = functions,
     .msg = as.list(msg)
   )
   new_profile_data(ret)
