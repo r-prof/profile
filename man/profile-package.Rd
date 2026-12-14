@@ -9,6 +9,7 @@
 The profiler package defines a stable data format for profiler data,
 see \code{\link[=validate_profile]{validate_profile()}} for a definition.
 It supports reading and writing \link{Rprof} \code{.out} and \href{https://github.com/google/pprof}{pprof} \code{.proto} files.
+Collapsed stacks, as read by flame graph tools, can be written with \code{\link[=write_collapsed]{write_collapsed()}}.
 }
 \seealso{
 Useful links:

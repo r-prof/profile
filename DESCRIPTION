@@ -45,3 +45,4 @@ Collate:
     'rprof-to-ds.R'
     'trim.R'
     'utils.R'
+    'write-collapsed.R'

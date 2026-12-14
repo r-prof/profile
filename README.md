@@ -17,6 +17,7 @@ Currently, *profile* supports:
 
 - Files created by [`Rprof()`](https://www.rdocumentation.org/packages/utils/versions/3.4.3/topics/Rprof)
 - `.proto` files written by [`pprof -proto`](https://github.com/google/pprof), these can also be read by `pprof`
+- Collapsed stacks as read by flame graph tools, these can only be written, with [`write_collapsed()`](https://r-prof.github.io/profile/reference/read_rprof.html)
 
 The data is available to the user for inspection and manipulation in a [documented stable data format](https://r-prof.github.io/profile/reference/validate_profile.html).
 
@@ -26,8 +27,9 @@ profile aims to:
 
 - Define one documented data format for profiler data,
   a named list of tibbles that carries its own version and is stable between major releases.
-- Read and write both supported file formats,
+- Read and write the Rprof and pprof file formats,
   so that a profile recorded by [`Rprof()`](https://rdrr.io/r/utils/Rprof.html) can be handed to `pprof`, and the other way round.
+  Collapsed stacks are an export only.
 - Validate whatever passes through: readers call [`validate_profile()`](https://r-prof.github.io/profile/reference/validate_profile.html) on their result, writers on their input.
 - Keep the data in plain tibbles that can be inspected and manipulated, with [`dm_from_profile()`](https://r-prof.github.io/profile/reference/validate_profile.html) for the relational view.
 
