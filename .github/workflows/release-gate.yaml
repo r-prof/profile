@@ -2,8 +2,7 @@
 # whose README describes what it checks and what it expects from the package.
 # It fails on what CRAN requires, reports on what CRAN expects,
 # and keeps one comment on the release's checklist pull request.
-# Dispatched by hand: `gh workflow run release-gate.yaml --repo r-prof/profile --ref <branch>`.
-# Only on r-prof/profile: in a fork, the job is skipped.
+# Dispatched by hand: `gh workflow run release-gate.yaml --ref <branch>`.
 on:
   workflow_dispatch:
 
@@ -13,7 +12,6 @@ permissions: {}
 
 jobs:
   gate:
-    if: github.repository == 'r-prof/profile'
     uses: krlmlr/r-release-actions/.github/workflows/release-gate.yaml@main
     permissions:
       actions: read
