@@ -32,10 +32,69 @@ read_rprof_ll <- function(path) {
 
   header <- 1L
   files <- grep("^#File ", lines)
+  file_lines <- lines[files]
+
+  # Rprof(append = TRUE) repeats the header and restarts the file numbering.
+  # A file with at most one header is read as is.
+  run_header <- grep("^([A-Za-z ]+: )*sample[.]interval=[0-9]+$", lines)
+  if (length(run_header) > 1) {
+    check_rprof_headers(lines[run_header])
+    header <- union(header, run_header)
+
+    file_names <- unique(rprof_file_names(file_lines))
+    run <- cumsum(seq_along(lines) %in% run_header)
+    for (run_files in split(files, run[files])) {
+      old_ids <- as.integer(gsub(
+        "^#File ([0-9]+): .*$",
+        "\\1",
+        lines[run_files]
+      ))
+      new_ids <- match(rprof_file_names(lines[run_files]), file_names)
+      if (!identical(old_ids, new_ids)) {
+        run_traces <- setdiff(
+          which(run == run[[run_files[[1]]]]),
+          c(header, files)
+        )
+        lines[run_traces] <- renumber_rprof_files(
+          lines[run_traces],
+          old_ids,
+          new_ids
+        )
+      }
+    }
+    file_lines <- sprintf("#File %d: %s", seq_along(file_names), file_names)
+  }
+
   traces <- setdiff(seq_along(lines), c(header, files))
   list(
-    header = lines[header],
-    files = lines[files],
+    header = lines[1L],
+    files = file_lines,
     traces = lines[traces]
   )
+}
+
+rprof_file_names <- function(file_lines) {
+  gsub("^#File [0-9]+: ", "", file_lines)
+}
+
+check_rprof_headers <- function(header) {
+  interval <- gsub("^.*sample[.]interval=", "", header)
+  if (length(unique(interval)) > 1) {
+    abort(paste0(
+      "Can't read a profile with different sample intervals: ",
+      paste(unique(interval), collapse = ", "),
+      ". Was it written with `Rprof(append = TRUE)` and a different `interval`?"
+    ))
+  }
+}
+
+renumber_rprof_files <- function(traces, old_ids, new_ids) {
+  match <- gregexpr('(?:^| )\\K[0-9]+(?=#[0-9]+ ")', traces, perl = TRUE)
+  regmatches(traces, match) <- map(regmatches(traces, match), function(x) {
+    # An id without a `#File` line in its run is kept
+    new <- as.character(new_ids[match(x, old_ids)])
+    new[is.na(new)] <- x[is.na(new)]
+    new
+  })
+  traces
 }
