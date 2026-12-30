@@ -22,9 +22,9 @@ tiny_profile <- function(stacks, value = rep(1L, length(stacks)), functions = c(
   ))
 }
 
-write_collapsed_lines <- function(ds) {
+write_stackcollapse_lines <- function(ds) {
   path <- tempfile("profiler", fileext = ".collapsed")
   defer(unlink(path))
-  write_collapsed(ds, path)
+  write_stackcollapse(ds, path)
   readLines(path)
 }

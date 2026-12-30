@@ -9,5 +9,6 @@ Profiler
 Rprof
 RProtoBuf
 speedscope
+stackcollapse
 tibble
 tibbles

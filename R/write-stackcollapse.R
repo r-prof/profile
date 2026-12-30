@@ -1,11 +1,12 @@
 #' @description
-#' `write_collapsed()` writes collapsed (folded) stacks,
+#' `write_stackcollapse()` `r lifecycle::badge("experimental")` writes collapsed (folded) stacks,
 #' the text format read by flame graph tools such as
 #' [FlameGraph](https://github.com/brendangregg/FlameGraph),
 #' [inferno](https://github.com/jonhoo/inferno) and [speedscope](https://www.speedscope.app/).
+#' Its name follows the `stackcollapse` scripts of the FlameGraph tools.
 #'
 #' @details
-#' The collapsed format written by `write_collapsed()` has one line per unique stack:
+#' The collapsed format written by `write_stackcollapse()` has one line per unique stack:
 #' the function names from the outermost to the innermost call, separated by semicolons,
 #' followed by a space and the number of samples seen with that stack.
 #' Samples with identical stacks are added up, and the lines are sorted by stack in the C locale.
@@ -20,13 +21,13 @@
 #'
 #' @export
 #' @rdname read_rprof
-write_collapsed <- function(x, path) {
-  collapsed <- ds_to_collapsed(x)
+write_stackcollapse <- function(x, path) {
+  collapsed <- ds_to_stackcollapse(x)
   writeLines(collapsed, path)
   invisible(x)
 }
 
-ds_to_collapsed <- function(ds) {
+ds_to_stackcollapse <- function(ds) {
   validate_profile(ds)
 
   function_id <- ds$locations$function_id[match(

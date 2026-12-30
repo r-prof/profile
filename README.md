@@ -17,7 +17,7 @@ Currently, *profile* supports:
 
 - Files created by [`Rprof()`](https://www.rdocumentation.org/packages/utils/versions/3.4.3/topics/Rprof)
 - `.proto` files written by [`pprof -proto`](https://github.com/google/pprof), these can also be read by `pprof`
-- Collapsed stacks as read by flame graph tools, these can only be written, with [`write_collapsed()`](https://r-prof.github.io/profile/reference/read_rprof.html)
+- Collapsed stacks as read by flame graph tools, these can only be written, with [`write_stackcollapse()`](https://r-prof.github.io/profile/reference/read_rprof.html)
 
 The data is available to the user for inspection and manipulation in a [documented stable data format](https://r-prof.github.io/profile/reference/validate_profile.html).
 
