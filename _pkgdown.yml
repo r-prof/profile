@@ -8,5 +8,8 @@ authors:
   Kirill Müller:
     href: https://krlmlr.info
 
+development:
+  mode: auto
+
 news:
   cran_dates: false
