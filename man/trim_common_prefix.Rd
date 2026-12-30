@@ -16,6 +16,8 @@ a non-negative whole number.}
 Valid profile data, with the common frames removed from \code{samples$locations}.
 }
 \description{
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
+
 Most profiles start every stack trace with the same calls,
 such as \code{source()} and \code{eval()}, which carry no information.
 \code{trim_common_prefix()} removes the outermost frames that are identical in all samples.
