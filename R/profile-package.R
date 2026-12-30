@@ -5,5 +5,6 @@
 #'
 #' @import rlang
 #' @import methods
+#' @importFrom lifecycle deprecated
 #' @importFrom withr defer
 "_PACKAGE"

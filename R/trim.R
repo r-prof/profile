@@ -1,6 +1,8 @@
 #' Remove the stack frames shared by all samples
 #'
 #' @description
+#' `r lifecycle::badge("experimental")`
+#'
 #' Most profiles start every stack trace with the same calls,
 #' such as `source()` and `eval()`, which carry no information.
 #' `trim_common_prefix()` removes the outermost frames that are identical in all samples.
