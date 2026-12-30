@@ -34,14 +34,12 @@ profile aims to:
 It is explicitly not trying to:
 
 - Collect profiles.
-  Sampling is [`Rprof()`](https://rdrr.io/r/utils/Rprof.html)'s job, profile starts from the file it wrote.
+  Sampling is done by [`Rprof()`](https://rdrr.io/r/utils/Rprof.html), this package starts from the file it wrote.
 - Analyse or visualise profiles.
   The proftools, profvis, and prof.tree packages and the `pprof` tool work on the files profile reads and writes.
-- Ship the `pprof` tool itself, which comes from the pprof R package or from `go get github.com/google/pprof`.
+- Ship the `pprof` tool itself, which comes from `go get github.com/google/pprof`.
 - Represent everything the pprof format can express:
   the data model holds a single sample type, `samples` measured in `count`.
-- Require RProtoBuf for every user:
-  it is a suggested package, needed only by [`read_pprof()`](https://r-prof.github.io/profile/reference/read_rprof.html) and [`write_pprof()`](https://r-prof.github.io/profile/reference/read_rprof.html).
 
 ## Installation
 
