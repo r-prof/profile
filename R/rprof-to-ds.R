@@ -7,9 +7,9 @@ rprof_to_ds <- function(rprof) {
   flat_rprof <- add_locations_to_flat_rprof(flat_rprof)
   flat_rprof <- add_samples_to_flat_rprof(flat_rprof)
 
-  ret <- tibble::lst(
+  ret <- list(
     meta = get_default_meta(),
-    sample_types,
+    sample_types = sample_types,
     samples = flat_rprof$samples,
     locations = flat_rprof$locations,
     functions = flat_rprof$functions,
