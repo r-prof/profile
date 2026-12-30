@@ -13,6 +13,7 @@ License: MIT + file LICENSE
 URL: https://r-prof.github.io/profile/, https://github.com/r-prof/profile
 BugReports: https://github.com/r-prof/profile/issues
 Imports: 
+    lifecycle,
     methods,
     rlang,
     tibble (>= 3.0.0),
@@ -43,4 +44,5 @@ Collate:
     'proto.R'
     'rprof-from-ds.R'
     'rprof-to-ds.R'
+    'trim.R'
     'utils.R'
