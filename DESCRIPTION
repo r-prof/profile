@@ -46,3 +46,4 @@ Collate:
     'rprof-to-ds.R'
     'trim.R'
     'utils.R'
+    'write-stackcollapse.R'

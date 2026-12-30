@@ -1,5 +1,6 @@
 demangled
 dm
+FlameGraph
 funder
 Gzip
 pprof
@@ -7,5 +8,7 @@ profiler
 Profiler
 Rprof
 RProtoBuf
+speedscope
+stackcollapse
 tibble
 tibbles
