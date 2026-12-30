@@ -31,9 +31,9 @@ ds_to_rprof <- function(ds) {
     }
   )
 
-  list(
+  tibble::lst(
     header = "line profiling: sample.interval=20000",
-    files = files,
-    traces = traces
+    files,
+    traces
   )
 }
