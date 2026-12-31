@@ -15,7 +15,7 @@ BugReports: https://github.com/r-prof/profile/issues
 Imports: 
     methods,
     rlang,
-    tibble (>= 3.0.0),
+    tibble (>= 3.3.1.9036),
     vctrs,
     withr
 Suggests: 
@@ -25,6 +25,8 @@ Suggests:
     dm,
     RProtoBuf,
     testthat (>= 3.0.0)
+Remotes:
+    krlmlr/tibble@claude/lst-recycling-warning
 Config/gha/extra-packages: RProtoBuf=?ignore-before-r=4.3.0
 Config/roxygen2/version: 8.1.2.9000
 Config/testthat/edition: 3
